@@ -1,0 +1,5 @@
+# How Ansible reaches every room
+ansible_host: 127.0.0.1
+ansible_user: ansible
+ansible_ssh_private_key_file: ~/.ssh/pethotel
+ansible_python_interpreter: /usr/bin/python3
