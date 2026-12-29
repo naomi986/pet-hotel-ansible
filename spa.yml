@@ -1,0 +1,43 @@
+- name: spa web server
+  hosts: spa
+  become: yes
+  
+  tasks:
+  - name: Refresh package list
+    ansible.builtin.apt:
+      update_cache: yes
+    changed_when: false
+
+  - name: Install nginx
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+
+  - name: Welcome page
+    ansible.builtin.template:
+      src: templates/spa.html.j2
+      dest: /var/www/html/index.html
+      mode: "0644"
+
+  - name: Nginx site config 
+    ansible.builtin.template:
+      src: templates/spa.conf.j2
+      dest: /etc/nginx/sites-available/default 
+      mode: "0644"
+    notify: Restart nginx
+
+  - name: Nginx is running
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: yes
+
+  handlers:
+  - name: Restart nginx
+    ansible.builtin.service:
+      name: nginx
+      state: restarted
+
+ 
+
+

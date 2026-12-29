@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spa Treatment Menu</title>
+</head>
+<body>
+    <h1>Welcome to our Spa</h1>
+
+    <h2>Treatment Menu</h2>
+
+    <ul>
+    {% for treatment in treatments %}
+        <li>
+            {{ treatment.name }} -
+            {{ treatment.price }} OMR -
+            {{ treatment.minutes }} minutes
+
+            {% if treatment.minutes <= 30 %}
+                <strong>QUICK</strong>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>

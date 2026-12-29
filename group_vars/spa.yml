@@ -1,1 +1,14 @@
 room_type: spa 
+
+treatments:
+  - name: Message
+    price: 15
+    minutes: 30
+
+  - name: Fecial 
+    price: 20
+    minutes: 45
+
+  - name: Manicure
+    price: 10
+    minutes: 20
